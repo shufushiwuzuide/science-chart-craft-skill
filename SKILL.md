@@ -131,7 +131,11 @@ go inside the contract fields, not as new top-level keys) are:
     "sha256": "..."},
   "null_values": [{"series": "EN-FR", "category": "ByteNet",
     "reason": "empty cell in source table"}],
-  "uncertainty": ["unit of column X not stated in source; axis left unitless"],
+  "uncertainty": [
+    {"category": "cannot_judge", "note": "unit of column X not stated in source; axis left unitless"},
+    {"category": "material_missing", "note": "a source cell was empty; glyph omitted"},
+    {"category": "run_failed", "note": "PDF export failed; SVG and PNG produced"}
+  ],
   "change_records": [{"change": "re-rendered with rotated tick labels",
     "reason": "label collision", "step": 2->3 rerun"}],
   "run_status": "complete | partial",
@@ -142,6 +146,20 @@ go inside the contract fields, not as new top-level keys) are:
 Write a first version of result.json as soon as Step 2 produces any output
 (even with partial fields), then improve it - a partial honest result beats a
 complete one that never lands.
+
+## 三类不确定性（材料缺失 / 无法判断 / 运行失败分别说明）
+
+`result.json` 的 `uncertainty` 每条带 `category`，按题面三类**分别**说明，不得混为
+一条笼统的「不确定」：
+
+| category | 适用 |
+|-|-|
+| `material_missing` | 源表/材料缺失或不可读、单元格为空、无 case_id（`init_result.py` 自动填 case 不可读与无 case_id） |
+| `cannot_judge` | 单位缺失、系列名与图例不能完全核对、字体缺失、标签过长、标定退化到端点等可降级但无法完全判定 |
+| `run_failed` | spec 解析错误、SVG/PNG/PDF 某格式导出失败、回读校验失败且无法修复 |
+
+「失败」不要统称完成：`run_status` 用 `complete` 仅在任务要求的图、标注、源文件和目标
+导出件均产出且回读通过；`partial` 必须写 `partial_limits` 说明缺什么、缺在哪。
 
 ## Step 7 - Final check
 
