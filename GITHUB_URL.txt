@@ -1,1 +1,2 @@
 https://github.com/shufushiwuzuide/science-chart-craft-skill
+SKILL.md
